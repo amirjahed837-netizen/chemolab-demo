@@ -8,10 +8,13 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-[#f6f8f9] text-slate-800 antialiased;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    @apply outline-none ring-2 ring-brand-500/70 ring-offset-2 ring-offset-transparent;
+  }
+  ::selection {
+    @apply bg-brand-200/70 text-slate-900;
   }
 }
 
@@ -19,16 +22,120 @@
   .container-x {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none;
+
+  /* ---- Glass surfaces ---------------------------------------------------- */
+  /* Resting surface: soft, mostly-opaque frosted panel */
+  .glass {
+    @apply border border-white/70 bg-white/60 shadow-glass backdrop-blur-xl backdrop-saturate-150;
   }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-brand-300 hover:text-brand-700;
+  /* Element that turns into clear glass on hover / keyboard focus */
+  .glass-hover {
+    @apply border border-transparent transition-[background-color,border-color,box-shadow,transform,color] duration-300 ease-out;
   }
-  .input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15;
+  .glass-hover:focus-visible,
+  .glass-hover[aria-current="page"] {
+    @apply border-white/80 bg-white/55 shadow-glass backdrop-blur-xl backdrop-saturate-150;
   }
+  @media (hover: hover) {
+    .glass-hover:hover {
+      @apply border-white/80 bg-white/55 shadow-glass backdrop-blur-xl backdrop-saturate-150;
+    }
+  }
+
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-soft;
+    @apply glass rounded-3xl;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl border border-brand-500/40 bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_10px_24px_-10px_rgba(5,150,115,.65)] transition duration-300 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-slate-300 disabled:shadow-none;
+  }
+  .btn-primary::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 to-transparent opacity-60 transition-opacity duration-300;
+  }
+  @media (hover: hover) {
+    .btn-primary:not(:disabled):hover {
+      @apply -translate-y-0.5 border-white/50 bg-brand-500/85 shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_16px_32px_-12px_rgba(5,150,115,.7)] backdrop-blur-xl;
+    }
+    .btn-primary:not(:disabled):hover::before {
+      @apply opacity-100;
+    }
+  }
+  .btn-primary:focus-visible {
+    @apply border-white/50 bg-brand-500/85;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-900/10 bg-white/40 px-5 py-3 text-sm font-bold text-slate-700 backdrop-blur-md transition duration-300;
+  }
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      @apply -translate-y-0.5 border-white/90 bg-white/65 text-brand-700 shadow-glass backdrop-blur-xl;
+    }
+  }
+  .btn-ghost:focus-visible {
+    @apply border-white/90 bg-white/65 text-brand-700 shadow-glass;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-white/70 bg-white/55 px-4 py-3 text-sm text-slate-900 shadow-[inset_0_1px_2px_rgba(15,23,42,.04)] backdrop-blur-xl placeholder:text-slate-400 transition focus:border-brand-400 focus:bg-white/80 focus:outline-none focus:ring-4 focus:ring-brand-500/15;
+  }
+
+  /* ---- 3D tilt card ------------------------------------------------------ */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+  }
+  .tilt[data-active="true"] {
+    transition: transform 0.12s linear, box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+  }
+  .tilt-glare {
+    @apply pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-300;
+    background: radial-gradient(22rem circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), transparent 45%);
+    mix-blend-mode: soft-light;
+  }
+  @media (hover: hover) {
+    .tilt:hover {
+      --lift: -6px;
+      @apply border-white/90 bg-white/45 shadow-glass-lg;
+    }
+    .tilt:hover .tilt-glare {
+      @apply opacity-100;
+    }
+  }
+  .tilt:focus-within {
+    --lift: -4px;
+    @apply border-white/90 bg-white/50 shadow-glass-lg;
+  }
+  .tilt-pop {
+    transform: translateZ(28px);
+  }
+
+  /* ---- Hero 3D scene ----------------------------------------------------- */
+  .scene {
+    perspective: 1100px;
+  }
+  .scene-inner {
+    transform: rotateX(10deg) rotateY(-14deg);
+    transform-style: preserve-3d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .tilt {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
   }
 }

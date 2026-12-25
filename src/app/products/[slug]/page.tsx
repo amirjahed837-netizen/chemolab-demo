@@ -83,9 +83,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       />
 
       <article className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="card relative overflow-hidden lg:sticky lg:top-24 lg:self-start">
-          <ProductArt kind={product.illustration} tint={product.tint} label={product.name} className="aspect-square w-full" />
-          <span className="absolute bottom-3 start-3 rounded-lg bg-white/90 px-2 py-1 text-[11px] text-slate-500">تصویر نمادین</span>
+        <div className="card relative overflow-hidden p-2 lg:sticky lg:top-28 lg:self-start">
+          <ProductArt kind={product.illustration} tint={product.tint} label={product.name} className="aspect-square w-full rounded-[1.25rem]" />
+          <span className="absolute bottom-3 start-3 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] text-slate-500 backdrop-blur-md">تصویر نمادین</span>
         </div>
 
         <div>
@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
           <div className="mt-5 flex flex-wrap gap-2 text-xs">
             {product.purity && <span className="rounded-full bg-brand-50 px-3 py-1.5 font-semibold text-brand-800">خلوص {product.purity}</span>}
-            {product.cas && <span className="rounded-full bg-slate-100 px-3 py-1.5 font-semibold text-slate-700">CAS <span dir="ltr">{product.cas}</span></span>}
+            {product.cas && <span className="rounded-full bg-slate-900/5 px-3 py-1.5 font-semibold text-slate-700">CAS <span dir="ltr">{product.cas}</span></span>}
             {product.grade && <span className="rounded-full bg-sky-50 px-3 py-1.5 font-semibold text-sky-800">گرید {product.grade}</span>}
             <span className={`rounded-full px-3 py-1.5 font-semibold ${product.inStock ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
               {product.inStock ? "موجود در انبار" : "ناموجود"}
@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <table className="w-full text-sm">
             <tbody>
               {specRows.map((r, i) => (
-                <tr key={r.label} className={i % 2 ? "bg-slate-50/60" : ""}>
+                <tr key={r.label} className={i % 2 ? "bg-white/40" : ""}>
                   <th scope="row" className="w-1/3 px-5 py-3.5 text-start font-medium text-slate-500">{r.label}</th>
                   <td className="px-5 py-3.5 font-semibold text-slate-800">
                     {"ltr" in r && r.ltr ? <span dir="ltr">{r.value}</span> : r.value}

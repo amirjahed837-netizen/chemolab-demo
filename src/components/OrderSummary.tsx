@@ -23,7 +23,7 @@ export default function OrderSummary({ children }: { children?: React.ReactNode 
             برای سفارش‌های بالای {toman(SHIPPING_FREE_THRESHOLD)} ارسال رایگان است.
           </p>
         )}
-        <div className="flex justify-between border-t border-dashed border-slate-200 pt-3 text-base">
+        <div className="flex justify-between border-t border-dashed border-slate-900/10 pt-3 text-base">
           <dt className="font-bold text-slate-900">مبلغ قابل پرداخت</dt>
           <dd className="font-black text-slate-900">{toman(total)}</dd>
         </div>

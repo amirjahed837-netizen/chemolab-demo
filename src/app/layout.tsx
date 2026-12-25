@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Vazirmatn } from "next/font/google";
+import Backdrop from "@/components/Backdrop";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { CartProvider } from "@/lib/cart";
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#059673",
+  themeColor: "#f6f8f9",
   width: "device-width",
   initialScale: 1,
 };
@@ -42,12 +43,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa-IR" dir="rtl" className={vazirmatn.variable}>
-      <body className="flex min-h-screen flex-col font-sans">
+      <body className="relative isolate flex min-h-screen flex-col font-sans">
         <CartProvider>
-          <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-lg focus:bg-white focus:p-3">
+          <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-xl focus:bg-white focus:p-3 focus:shadow-glass">
             رفتن به محتوای اصلی
           </a>
-          <div className="bg-gradient-to-l from-brand-700 to-teal-700 px-4 py-2 text-center text-xs leading-6 text-white">
+          <Backdrop />
+          <div className="border-b border-white/60 bg-white/30 px-4 py-1.5 text-center text-[11px] leading-6 text-slate-600 backdrop-blur-md">
+            <span className="me-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-400 align-middle" aria-hidden />
             این وب‌سایت یک نسخه نمایشی (Demo) برای نمونه‌کار است — هیچ پرداخت یا سفارش واقعی انجام نمی‌شود.
           </div>
           <Header />

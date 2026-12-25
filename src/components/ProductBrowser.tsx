@@ -46,9 +46,9 @@ export default function ProductBrowser() {
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="min-w-0 space-y-6 lg:sticky lg:top-24 lg:self-start">
-        <div className="card p-4">
-          <h2 className="mb-3 text-sm font-bold text-slate-900">دسته‌بندی</h2>
+      <aside className="min-w-0 space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <div className="card p-3">
+          <h2 className="mb-2 px-1 text-xs font-bold text-slate-500">دسته‌بندی</h2>
           <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" role="radiogroup" aria-label="فیلتر دسته‌بندی">
             {[{ id: "all" as const, name: "همه محصولات" }, ...categories].map((c) => {
               const active = category === c.id;
@@ -60,7 +60,7 @@ export default function ProductBrowser() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => updateUrl({ category: c.id })}
-                  className={`flex shrink-0 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm transition ${active ? "bg-brand-600 font-bold text-white" : "bg-slate-50 text-slate-700 hover:bg-brand-50 hover:text-brand-700"}`}
+                  className={`flex shrink-0 items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-sm ${active ? "border border-brand-500/30 bg-brand-600 font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_8px_20px_-10px_rgba(5,150,115,.7)] transition" : "glass-hover text-slate-600 hover:text-brand-700"}`}
                 >
                   <span>{c.name}</span>
                   <span className={`text-xs ${active ? "text-brand-100" : "text-slate-400"}`}>{faNumber(count)}</span>
@@ -71,7 +71,7 @@ export default function ProductBrowser() {
         </div>
         <label className="card flex cursor-pointer items-center justify-between p-4 text-sm">
           <span className="font-medium text-slate-700">فقط کالاهای موجود</span>
-          <input type="checkbox" className="h-4 w-4 accent-brand-600" checked={onlyInStock} onChange={(e) => setOnlyInStock(e.target.checked)} />
+          <input type="checkbox" className="h-4 w-4 rounded accent-brand-600" checked={onlyInStock} onChange={(e) => setOnlyInStock(e.target.checked)} />
         </label>
       </aside>
 

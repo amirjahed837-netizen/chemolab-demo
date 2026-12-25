@@ -24,7 +24,7 @@ export default function AddToCart({ product }: { product: Product }) {
             return (
               <label
                 key={s.label}
-                className={`cursor-pointer rounded-xl border px-4 py-2.5 text-sm transition ${active ? "border-brand-600 bg-brand-50 font-bold text-brand-800 ring-2 ring-brand-500/20" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300"}`}
+                className={`cursor-pointer rounded-xl border px-4 py-2.5 text-sm transition ${active ? "border-brand-500/60 bg-brand-50/70 font-bold text-brand-800 shadow-glass ring-2 ring-brand-500/15 backdrop-blur-xl" : "border-slate-900/10 bg-white/40 text-slate-700 backdrop-blur-md hover:-translate-y-0.5 hover:border-white hover:bg-white/65 hover:shadow-glass"} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/60`}
               >
                 <input type="radio" name="size" value={s.label} checked={active} onChange={() => setSize(s.label)} className="sr-only" />
                 {s.label}
@@ -34,12 +34,12 @@ export default function AddToCart({ product }: { product: Product }) {
         </div>
       </fieldset>
 
-      <div className="flex items-end justify-between gap-4 rounded-2xl bg-slate-50 p-4">
+      <div className="flex items-end justify-between gap-4 rounded-3xl border border-white/70 bg-white/45 p-4 backdrop-blur-xl">
         <div>
           <p className="text-xs text-slate-500">قیمت</p>
           <p className="mt-1 text-2xl font-black text-slate-900">{toman(selected.price)}</p>
         </div>
-        <div className="flex items-center rounded-xl border border-slate-200 bg-white" role="group" aria-label="تعداد">
+        <div className="flex items-center rounded-2xl border border-white/80 bg-white/70 shadow-glass" role="group" aria-label="تعداد">
           <button type="button" className="p-3 text-slate-600 hover:text-brand-700 disabled:opacity-40" onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label="افزایش تعداد">
             <PlusIcon className="h-4 w-4" />
           </button>

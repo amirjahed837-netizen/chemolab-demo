@@ -195,7 +195,7 @@ export default function CheckoutFlow() {
                 { id: "demo-a", title: "درگاه پرداخت نمایشی الف", desc: "شبیه‌سازی پرداخت موفق" },
                 { id: "demo-b", title: "درگاه پرداخت نمایشی ب", desc: "شبیه‌سازی پرداخت موفق" },
               ].map((g) => (
-                <label key={g.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${gateway === g.id ? "border-brand-500 bg-brand-50" : "border-slate-200 hover:border-brand-300"}`}>
+                <label key={g.id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 backdrop-blur-xl transition duration-300 ${gateway === g.id ? "border-brand-500/60 bg-brand-50/70 shadow-glass" : "border-slate-900/10 bg-white/40 hover:border-white hover:bg-white/65 hover:shadow-glass"}`}>
                   <input type="radio" name="gateway" value={g.id} checked={gateway === g.id} onChange={() => setGateway(g.id)} className="h-4 w-4 accent-brand-600" />
                   <ShieldIcon className="h-6 w-6 text-brand-600" />
                   <span>
@@ -205,7 +205,7 @@ export default function CheckoutFlow() {
                 </label>
               ))}
             </fieldset>
-            <div className="rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-600">
+            <div className="rounded-2xl border border-white/70 bg-white/45 p-4 text-sm leading-7 text-slate-600">
               <p><span className="text-slate-400">گیرنده:</span> {data.fullName} — <span dir="ltr">{data.mobile}</span></p>
               <p><span className="text-slate-400">نشانی:</span> {data.province}، {data.city}، {data.address}</p>
             </div>

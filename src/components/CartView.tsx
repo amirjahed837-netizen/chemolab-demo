@@ -47,7 +47,7 @@ export default function CartView() {
                   </button>
                 </div>
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
-                  <div className="flex items-center rounded-xl border border-slate-200" role="group" aria-label="تعداد">
+                  <div className="flex items-center rounded-2xl border border-white/80 bg-white/60 shadow-glass" role="group" aria-label="تعداد">
                     <button type="button" className="p-2.5 text-slate-600 hover:text-brand-700" onClick={() => setQty(l.slug, l.size, l.qty + 1)} aria-label="افزایش تعداد">
                       <PlusIcon className="h-4 w-4" />
                     </button>

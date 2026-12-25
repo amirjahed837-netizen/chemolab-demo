@@ -54,9 +54,9 @@ export default function OrderSuccess() {
         <p className="mt-1 text-2xl font-black tracking-widest text-brand-800" dir="ltr">{order.code}</p>
       </div>
       <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
-        <div className="rounded-xl bg-slate-50 p-3"><dt className="text-xs text-slate-500">مبلغ</dt><dd className="mt-1 font-bold">{toman(order.total)}</dd></div>
-        <div className="rounded-xl bg-slate-50 p-3"><dt className="text-xs text-slate-500">تعداد اقلام</dt><dd className="mt-1 font-bold">{faNumber(order.items)}</dd></div>
-        <div className="col-span-2 rounded-xl bg-slate-50 p-3"><dt className="text-xs text-slate-500">زمان ثبت</dt><dd className="mt-1 font-bold">{date}</dd></div>
+        <div className="rounded-2xl border border-white/70 bg-white/45 p-3"><dt className="text-xs text-slate-500">مبلغ</dt><dd className="mt-1 font-bold">{toman(order.total)}</dd></div>
+        <div className="rounded-2xl border border-white/70 bg-white/45 p-3"><dt className="text-xs text-slate-500">تعداد اقلام</dt><dd className="mt-1 font-bold">{faNumber(order.items)}</dd></div>
+        <div className="col-span-2 rounded-2xl border border-white/70 bg-white/45 p-3"><dt className="text-xs text-slate-500">زمان ثبت</dt><dd className="mt-1 font-bold">{date}</dd></div>
       </dl>
       <div className="mt-6 text-start">
         <DemoNotice>این سفارش آزمایشی است؛ هیچ پرداختی انجام نشده و کالایی ارسال نخواهد شد.</DemoNotice>

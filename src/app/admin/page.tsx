@@ -78,7 +78,7 @@ export default function AdminPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500">
+              <thead className="bg-white/40 text-xs text-slate-500">
                 <tr>
                   <th scope="col" className="px-5 py-3 text-start font-medium">کد</th>
                   <th scope="col" className="px-5 py-3 text-start font-medium">مشتری</th>
@@ -89,7 +89,7 @@ export default function AdminPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {mockOrders.map((o) => (
-                  <tr key={o.code} className="hover:bg-slate-50/70">
+                  <tr key={o.code} className="transition hover:bg-white/60">
                     <td className="px-5 py-3 font-mono text-xs text-slate-600" dir="ltr">{o.code}</td>
                     <td className="px-5 py-3">
                       <p className="font-semibold text-slate-800">{o.customer}</p>
@@ -115,7 +115,7 @@ export default function AdminPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-slate-50 text-xs text-slate-500">
+            <thead className="bg-white/40 text-xs text-slate-500">
               <tr>
                 <th scope="col" className="px-5 py-3 text-start font-medium">نام کالا</th>
                 <th scope="col" className="px-5 py-3 text-start font-medium">دسته</th>
@@ -127,7 +127,7 @@ export default function AdminPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {products.map((p) => (
-                <tr key={p.slug} className="hover:bg-slate-50/70">
+                <tr key={p.slug} className="transition hover:bg-white/60">
                   <td className="px-5 py-3">
                     <Link href={`/products/${p.slug}`} className="font-semibold text-slate-800 hover:text-brand-700">{p.name}</Link>
                     <p className="text-xs text-slate-400">{p.brand}</p>
