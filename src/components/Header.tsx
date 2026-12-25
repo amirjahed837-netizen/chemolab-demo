@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { faNumber } from "@/lib/format";
 import { CartIcon, CloseIcon, MenuIcon } from "./Icons";
@@ -23,9 +23,70 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  const activeIndex = nav.findIndex((n) =>
+    n.href === "/" ? pathname === "/" : pathname.startsWith(n.href.split("?")[0]) && !n.href.includes("?"),
+  );
+
+  const navRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const pillBodyRef = useRef<HTMLSpanElement>(null);
+  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const current = useRef(-1);
+
+  const movePill = useCallback((index: number) => {
+    const pill = pillRef.current;
+    const item = itemRefs.current[index];
+    if (!pill) return;
+    if (!item) {
+      pill.style.opacity = "0";
+      current.current = -1;
+      return;
+    }
+    const wasHidden = current.current === -1;
+    if (wasHidden) pill.style.transition = "none"; // appear in place, then glide from there
+    pill.style.setProperty("--px", `${item.offsetLeft}px`);
+    pill.style.setProperty("--pw", `${item.offsetWidth}px`);
+    pill.style.opacity = "1";
+    if (wasHidden) {
+      void pill.offsetWidth;
+      pill.style.transition = "";
+    } else if (current.current !== index && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // liquid "squish" while it travels
+      pillBodyRef.current?.animate(
+        [
+          { transform: "scale(1, 1)" },
+          { transform: "scale(1.14, 0.86)", offset: 0.35 },
+          { transform: "scale(0.97, 1.04)", offset: 0.7 },
+          { transform: "scale(1, 1)" },
+        ],
+        { duration: 560, easing: "ease-out" },
+      );
+    }
+    current.current = index;
+  }, []);
+
+  const onNavPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const body = pillBodyRef.current;
+    if (!body || e.pointerType === "touch") return;
+    const r = body.getBoundingClientRect();
+    body.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+    body.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+  };
+
+  useLayoutEffect(() => {
+    movePill(activeIndex);
+    const onResize = () => {
+      current.current = -1;
+      movePill(activeIndex);
+    };
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(onResize).catch(() => {});
+    return () => window.removeEventListener("resize", onResize);
+  }, [activeIndex, movePill]);
+
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
-      <div className="glass mx-auto max-w-7xl rounded-[1.4rem] bg-white/55">
+      <div className="glass mx-auto max-w-7xl rounded-[1.4rem] [--fill:rgba(255,255,255,0.34)]">
         <div className="flex h-14 items-center gap-3 px-3 sm:h-16 sm:px-4">
           <button
             type="button"
@@ -40,15 +101,31 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2 rounded-xl" aria-label="کمولب - صفحه اصلی">
             <Logo />
           </Link>
-          <nav className="ms-4 hidden items-center gap-1 md:flex" aria-label="منوی اصلی">
-            {nav.map((n) => {
-              const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href.split("?")[0]) && !n.href.includes("?");
+          <nav
+            ref={navRef}
+            className="relative ms-4 hidden items-center gap-1 md:flex"
+            aria-label="منوی اصلی"
+            onPointerMove={onNavPointerMove}
+            onPointerLeave={() => movePill(activeIndex)}
+          >
+            {/* sliding liquid-glass pill that follows the hovered item */}
+            <span ref={pillRef} aria-hidden className="nav-pill" style={{ opacity: 0 }}>
+              <span ref={pillBodyRef} className="nav-pill-body" />
+            </span>
+            {nav.map((n, i) => {
+              const active = i === activeIndex;
               return (
                 <Link
                   key={n.href}
+                  ref={(el) => {
+                    itemRefs.current[i] = el;
+                  }}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`glass-hover rounded-xl px-3 py-2 text-sm font-medium ${active ? "text-brand-700" : "text-slate-600 hover:text-slate-900"}`}
+                  onPointerEnter={() => movePill(i)}
+                  onFocus={() => movePill(i)}
+                  onBlur={() => movePill(activeIndex)}
+                  className={`relative z-10 rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-300 active:scale-95 ${active ? "text-brand-700" : "text-slate-600 hover:text-slate-900"}`}
                 >
                   {n.label}
                 </Link>

@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { AlertIcon, CertIcon, SupportIcon, TruckIcon } from "@/components/Icons";
-import ProductArt from "@/components/ProductArt";
+import Link from "next/link";
+import ProductImage from "@/components/ProductImage";
+import { creditFor } from "@/data/credits";
 import ProductCard from "@/components/ProductCard";
-import { getCategory, getProduct, getRelated, minPrice, products } from "@/data/products";
+import { getCategory, getProduct, getRelated, minPrice, productImage, products } from "@/data/products";
 import { site } from "@/lib/site";
 
 type Params = { slug: string };
@@ -26,7 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description,
     alternates: { canonical: `/products/${p.slug}` },
-    openGraph: { type: "website", title, description, url: `${site.url}/products/${p.slug}`, locale: "fa_IR" },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `${site.url}/products/${p.slug}`,
+      locale: "fa_IR",
+      images: [{ url: `${site.url}${productImage(p)}`, width: 800, height: 800, alt: p.name }],
+    },
   };
 }
 
@@ -38,6 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const category = getCategory(product.category);
   const related = getRelated(product);
   const prices = product.sizes.map((s) => s.price);
+  const credit = creditFor(product.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -46,6 +56,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     alternateName: product.nameEn,
     description: product.description,
     sku: product.slug,
+    image: [`${site.url}${productImage(product)}`],
     category: category.name,
     brand: { "@type": "Brand", name: product.brand },
     ...(product.cas ? { additionalProperty: [{ "@type": "PropertyValue", name: "CAS Number", value: product.cas }] } : {}),
@@ -84,8 +95,17 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
       <article className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="card relative overflow-hidden p-2 lg:sticky lg:top-28 lg:self-start">
-          <ProductArt kind={product.illustration} tint={product.tint} label={product.name} className="aspect-square w-full rounded-[1.25rem]" />
-          <span className="absolute bottom-3 start-3 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] text-slate-500 backdrop-blur-md">تصویر نمادین</span>
+          <div className="relative aspect-square overflow-hidden rounded-[1.25rem]">
+            <ProductImage product={product} priority sizes="(min-width: 1024px) 40vw, 92vw" />
+          </div>
+          {credit && (
+            <Link
+              href={`/credits#${product.slug}`}
+              className="absolute bottom-3 start-3 rounded-full border border-white/70 bg-white/70 px-2.5 py-1 text-[11px] text-slate-600 backdrop-blur-md hover:text-brand-700"
+            >
+              عکس نمونه · {credit.license}
+            </Link>
+          )}
         </div>
 
         <div>

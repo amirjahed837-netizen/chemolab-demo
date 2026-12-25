@@ -6,7 +6,7 @@ import { useCart } from "@/lib/cart";
 import { faNumber, toman } from "@/lib/format";
 import { CartIcon, MinusIcon, PlusIcon, TrashIcon } from "./Icons";
 import OrderSummary from "./OrderSummary";
-import ProductArt from "./ProductArt";
+import ProductImage from "./ProductImage";
 
 export default function CartView() {
   const { lines, ready, setQty, remove, clear } = useCart();
@@ -33,8 +33,8 @@ export default function CartView() {
           const p = getProduct(l.slug)!;
           return (
             <div key={l.key} className="card flex gap-4 p-3 sm:p-4">
-              <Link href={`/products/${p.slug}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-28">
-                <ProductArt kind={p.illustration} tint={p.tint} label={p.name} className="h-full w-full" />
+              <Link href={`/products/${p.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-28">
+                <ProductImage product={p} sizes="112px" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start justify-between gap-2">

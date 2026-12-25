@@ -3,6 +3,7 @@ import { Vazirmatn } from "next/font/google";
 import Backdrop from "@/components/Backdrop";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import LiquidPointer from "@/components/LiquidPointer";
 import { CartProvider } from "@/lib/cart";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             رفتن به محتوای اصلی
           </a>
           <Backdrop />
+          <LiquidPointer />
           <div className="border-b border-white/60 bg-white/30 px-4 py-1.5 text-center text-[11px] leading-6 text-slate-600 backdrop-blur-md">
             <span className="me-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-400 align-middle" aria-hidden />
             این وب‌سایت یک نسخه نمایشی (Demo) برای نمونه‌کار است — هیچ پرداخت یا سفارش واقعی انجام نمی‌شود.

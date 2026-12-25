@@ -1,25 +1,30 @@
 import Link from "next/link";
 import { getCategory, minPrice, type Product } from "@/data/products";
 import { toman } from "@/lib/format";
-import ProductArt from "./ProductArt";
+import ProductImage from "./ProductImage";
 import Tilt from "./Tilt";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const multi = product.sizes.length > 1;
   return (
     <Tilt
       as="article"
-      className="glass group relative flex flex-col rounded-3xl p-2"
+      className="group flex flex-col rounded-3xl p-2"
     >
-      <div className="relative aspect-square overflow-hidden rounded-[1.25rem] bg-white/40">
-        <ProductArt kind={product.illustration} tint={product.tint} label={product.name} className="h-full w-full transition duration-700 ease-out group-hover:scale-[1.06]" />
+      <div className="relative aspect-square overflow-hidden rounded-[1.25rem] bg-white/40 ring-1 ring-white/70">
+        <ProductImage
+          product={product}
+          priority={priority}
+          sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 48vw"
+          className="transition duration-700 ease-out group-hover:scale-[1.06]"
+        />
         {product.purity && (
-          <span className="absolute top-2.5 start-2.5 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-brand-800 backdrop-blur-md">
+          <span className="absolute top-2.5 start-2.5 z-10 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-brand-800 backdrop-blur-md">
             خلوص {product.purity}
           </span>
         )}
         {!product.inStock && (
-          <span className="absolute top-2.5 end-2.5 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">ناموجود</span>
+          <span className="absolute top-2.5 end-2.5 z-10 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">ناموجود</span>
         )}
       </div>
       <div className="flex flex-1 flex-col px-2.5 pb-2 pt-3">

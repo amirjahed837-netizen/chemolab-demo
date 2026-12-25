@@ -27,11 +27,28 @@ const config: Config = {
       keyframes: {
         float: { "0%,100%": { transform: "translate3d(0,0,0)" }, "50%": { transform: "translate3d(0,-10px,0)" } },
         drift: { "0%,100%": { transform: "translate3d(0,0,0) scale(1)" }, "50%": { transform: "translate3d(3%,4%,0) scale(1.08)" } },
+        "blob-a": {
+          "0%,100%": { transform: "translate3d(0,0,0) scale(1) rotate(0deg)" },
+          "33%": { transform: "translate3d(-18%,14%,0) scale(1.15) rotate(40deg)" },
+          "66%": { transform: "translate3d(10%,24%,0) scale(0.9) rotate(-20deg)" },
+        },
+        "blob-b": {
+          "0%,100%": { transform: "translate3d(0,0,0) scale(1)" },
+          "50%": { transform: "translate3d(35%,-12%,0) scale(1.2)" },
+        },
+        "blob-c": {
+          "0%,100%": { transform: "translate3d(0,0,0) scale(1)" },
+          "40%": { transform: "translate3d(-30%,-18%,0) scale(1.25)" },
+          "75%": { transform: "translate3d(-8%,20%,0) scale(0.85)" },
+        },
       },
       animation: {
         float: "float 7s ease-in-out infinite",
         "float-slow": "float 9s ease-in-out infinite",
         drift: "drift 22s ease-in-out infinite",
+        "blob-a": "blob-a 18s ease-in-out infinite",
+        "blob-b": "blob-b 14s ease-in-out infinite",
+        "blob-c": "blob-c 16s ease-in-out infinite",
       },
       boxShadow: {
         soft: "0 1px 2px rgba(15,23,42,.04), 0 8px 24px -8px rgba(15,23,42,.08)",

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import ProductArt from "@/components/ProductArt";
+import Image from "next/image";
 import ProductCard from "@/components/ProductCard";
 import { ArrowLeftIcon, BeakerIcon, BoxIcon, CertIcon, DeviceIcon, FlaskIcon, ShieldIcon, SupportIcon, TruckIcon } from "@/components/Icons";
-import { categories, products, type CategoryId } from "@/data/products";
+import { categories, productImage, products, type CategoryId } from "@/data/products";
 import { faNumber } from "@/lib/format";
 import { site } from "@/lib/site";
 
@@ -12,6 +12,19 @@ const categoryIcons: Record<CategoryId, typeof FlaskIcon> = {
   equipment: DeviceIcon,
   consumables: BoxIcon,
 };
+
+const categoryPhoto: Record<CategoryId, string> = {
+  chemicals: "copper-sulfate-pentahydrate",
+  glassware: "borosilicate-beaker-set",
+  equipment: "digital-ph-meter",
+  consumables: "nitrile-gloves",
+};
+
+const heroShots = [
+  { slug: "erlenmeyer-flask", alt: "عکس ارلن مایر شیشه‌ای بوروسیلیکات", pos: "start-[6%] top-[4%] w-[50%] animate-float" },
+  { slug: "copper-sulfate-pentahydrate", alt: "عکس بلورهای آبی مس سولفات", pos: "end-[4%] top-[20%] w-[44%] animate-float-slow [animation-delay:-3s]" },
+  { slug: "borosilicate-beaker-set", alt: "عکس بشرهای آزمایشگاهی", pos: "bottom-[6%] start-[20%] w-[46%] animate-float [animation-delay:-5s]" },
+];
 
 const trust = [
   { icon: TruckIcon, title: "ارسال سریع", text: "ارسال به سراسر کشور در ۲۴ تا ۷۲ ساعت با بسته‌بندی ایمن مواد خطرناک" },
@@ -72,24 +85,22 @@ export default function HomePage() {
           </div>
 
           {/* CSS-only 3D glass scene */}
-          <div className="scene relative mx-auto aspect-square w-full max-w-[26rem]" aria-hidden>
+          <div className="scene relative mx-auto aspect-square w-full max-w-[26rem]">
             <div className="absolute inset-[12%] rounded-full bg-gradient-to-br from-brand-300/60 via-teal-200/40 to-sky-300/50 blur-3xl" />
             <div className="scene-inner relative h-full w-full">
-              <div className="glass absolute start-[6%] top-[4%] w-[50%] animate-float rounded-[2rem] bg-white/35 p-2 shadow-glass-lg">
-                <ProductArt kind="flask" tint="#10b981" label="ارلن مایر" className="block w-full rounded-[1.5rem]" />
-              </div>
-              <div className="glass absolute end-[4%] top-[20%] w-[44%] animate-float-slow rounded-[2rem] bg-white/35 p-2 shadow-glass-lg [animation-delay:-3s]">
-                <ProductArt kind="bottle" tint="#2563eb" label="بطری معرف" className="block w-full rounded-[1.5rem]" />
-              </div>
-              <div className="glass absolute bottom-[6%] start-[20%] w-[46%] animate-float rounded-[2rem] bg-white/35 p-2 shadow-glass-lg [animation-delay:-5s]">
-                <ProductArt kind="beaker" tint="#14b8a6" label="بشر" className="block w-full rounded-[1.5rem]" />
-              </div>
+              {heroShots.map((h) => (
+                <div key={h.slug} className={`glass absolute rounded-[2rem] p-2 shadow-glass-lg [--fill:rgba(255,255,255,0.3)] ${h.pos}`}>
+                  <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
+                    <Image src={productImage(h)} alt={h.alt} fill priority sizes="(min-width: 768px) 13rem, 45vw" className="object-cover" />
+                  </div>
+                </div>
+              ))}
               {/* glass "atoms" */}
               <span className="absolute end-[14%] top-[2%] h-14 w-14 animate-float-slow rounded-full border border-white/80 bg-gradient-to-br from-white/80 to-brand-200/40 shadow-glass-lg backdrop-blur-md [animation-delay:-2s]" />
               <span className="absolute bottom-[18%] end-[8%] h-9 w-9 animate-float rounded-full border border-white/80 bg-gradient-to-br from-white/80 to-sky-200/50 shadow-glass-lg backdrop-blur-md [animation-delay:-6s]" />
               <span className="absolute start-[2%] top-[58%] h-6 w-6 animate-float-slow rounded-full border border-white/80 bg-gradient-to-br from-white/90 to-teal-200/50 shadow-glass backdrop-blur-md" />
             </div>
-            <div className="glass absolute -bottom-4 end-1/2 flex translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl px-4 py-3">
+            <div className="glass absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl px-4 py-3">
               <CertIcon className="h-7 w-7 text-brand-600" />
               <div>
                 <p className="text-sm font-bold text-slate-900">COA برای هر بچ</p>
@@ -114,14 +125,25 @@ export default function HomePage() {
               <Link
                 key={c.id}
                 href={`/products?category=${c.id}`}
-                className="glass-hover group rounded-3xl border-slate-900/[0.06] p-5 hover:-translate-y-1 hover:shadow-glass-lg"
+                className="glass-hover group rounded-3xl p-2 pb-5 [--fill:rgba(255,255,255,0.3)] [--rim:0.35] hover:-translate-y-1"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-2xl border border-white/80 bg-white/60 text-brand-700 shadow-glass transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-bold text-slate-900">{c.name}</h3>
-                <p className="mt-1 text-sm leading-6 text-slate-500">{c.description}</p>
-                <p className="mt-3 text-xs font-semibold text-brand-700">{faNumber(count)} محصول ←</p>
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[1.25rem] ring-1 ring-white/70">
+                  <Image
+                    src={productImage({ slug: categoryPhoto[c.id] })}
+                    alt={`عکس نمونه دسته ${c.name}`}
+                    fill
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
+                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
+                  />
+                </div>
+                <div className="px-3">
+                  <span className="relative z-10 -mt-6 grid h-11 w-11 place-items-center rounded-2xl border border-white/80 bg-white/70 text-brand-700 shadow-glass backdrop-blur-md transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-3 font-bold text-slate-900">{c.name}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-500">{c.description}</p>
+                  <p className="mt-3 text-xs font-semibold text-brand-700">{faNumber(count)} محصول ←</p>
+                </div>
               </Link>
             );
           })}

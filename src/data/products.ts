@@ -6,8 +6,6 @@ export interface Category {
   description: string;
 }
 
-export type Illustration = "bottle" | "flask" | "beaker" | "cylinder" | "pipette" | "device" | "paper" | "box";
-
 export interface PackSize {
   label: string;
   price: number; // toman
@@ -30,9 +28,6 @@ export interface Product {
   inStock: boolean;
   featured?: boolean;
   hazard?: string;
-  illustration: Illustration;
-  /** accent color for the generated illustration */
-  tint: string;
 }
 
 export const categories: Category[] = [
@@ -70,8 +65,6 @@ export const products: Product[] = [
     inStock: true,
     featured: true,
     hazard: "خورنده — استفاده از دستکش و عینک الزامی است",
-    illustration: "bottle",
-    tint: "#94a3b8",
   },
   {
     slug: "sulfuric-acid-98",
@@ -99,8 +92,6 @@ export const products: Product[] = [
     inStock: true,
     featured: true,
     hazard: "بسیار خورنده",
-    illustration: "bottle",
-    tint: "#f59e0b",
   },
   {
     slug: "ethanol-96",
@@ -128,8 +119,6 @@ export const products: Product[] = [
     inStock: true,
     featured: true,
     hazard: "قابل اشتعال",
-    illustration: "bottle",
-    tint: "#38bdf8",
   },
   {
     slug: "acetone",
@@ -155,8 +144,6 @@ export const products: Product[] = [
     ],
     inStock: true,
     hazard: "بسیار قابل اشتعال",
-    illustration: "bottle",
-    tint: "#a78bfa",
   },
   {
     slug: "copper-sulfate-pentahydrate",
@@ -183,8 +170,6 @@ export const products: Product[] = [
     inStock: true,
     featured: true,
     hazard: "مضر در صورت بلع — خطرناک برای محیط آبزیان",
-    illustration: "bottle",
-    tint: "#2563eb",
   },
   {
     slug: "potassium-permanganate",
@@ -210,8 +195,6 @@ export const products: Product[] = [
     ],
     inStock: true,
     hazard: "اکسنده — دور از مواد آلی نگهداری شود",
-    illustration: "bottle",
-    tint: "#9333ea",
   },
   {
     slug: "hydrochloric-acid-37",
@@ -237,8 +220,6 @@ export const products: Product[] = [
     ],
     inStock: false,
     hazard: "خورنده — بخارات محرک",
-    illustration: "bottle",
-    tint: "#facc15",
   },
   {
     slug: "borosilicate-beaker-set",
@@ -262,8 +243,6 @@ export const products: Product[] = [
     ],
     inStock: true,
     featured: true,
-    illustration: "beaker",
-    tint: "#14b8a6",
   },
   {
     slug: "erlenmeyer-flask",
@@ -286,8 +265,6 @@ export const products: Product[] = [
     ],
     inStock: true,
     featured: true,
-    illustration: "flask",
-    tint: "#10b981",
   },
   {
     slug: "graduated-cylinder-class-a",
@@ -309,8 +286,6 @@ export const products: Product[] = [
       { label: "پایه", value: "شش‌ضلعی شیشه‌ای" },
     ],
     inStock: true,
-    illustration: "cylinder",
-    tint: "#0ea5e9",
   },
   {
     slug: "volumetric-pipette",
@@ -332,8 +307,6 @@ export const products: Product[] = [
       { label: "رنگ‌بندی", value: "کد رنگی DIN" },
     ],
     inStock: true,
-    illustration: "pipette",
-    tint: "#06b6d4",
   },
   {
     slug: "magnetic-stirrer-hotplate",
@@ -353,8 +326,6 @@ export const products: Product[] = [
     ],
     inStock: true,
     featured: true,
-    illustration: "device",
-    tint: "#059669",
   },
   {
     slug: "digital-ph-meter",
@@ -374,8 +345,6 @@ export const products: Product[] = [
     ],
     inStock: true,
     featured: true,
-    illustration: "device",
-    tint: "#0d9488",
   },
   {
     slug: "analytical-balance",
@@ -393,8 +362,6 @@ export const products: Product[] = [
       { label: "کالیبراسیون", value: "داخلی (isoCAL)" },
     ],
     inStock: true,
-    illustration: "device",
-    tint: "#334155",
   },
   {
     slug: "whatman-filter-paper-grade-1",
@@ -415,8 +382,6 @@ export const products: Product[] = [
       { label: "خاکستر", value: "≤ ۰٫۰۶٪" },
     ],
     inStock: true,
-    illustration: "paper",
-    tint: "#e2e8f0",
   },
   {
     slug: "nitrile-gloves",
@@ -437,8 +402,6 @@ export const products: Product[] = [
       { label: "استاندارد", value: "EN 374, EN 455" },
     ],
     inStock: true,
-    illustration: "box",
-    tint: "#3b82f6",
   },
   {
     slug: "micropipette-tips",
@@ -459,10 +422,13 @@ export const products: Product[] = [
       { label: "اتوکلاوپذیر", value: "بله (۱۲۱ °C)" },
     ],
     inStock: true,
-    illustration: "box",
-    tint: "#eab308",
   },
 ];
+
+/** Real product photo (800×800 WebP in /public/images/products, credits in data/credits.ts). */
+export function productImage(p: Pick<Product, "slug">): string {
+  return `/images/products/${p.slug}.webp`;
+}
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

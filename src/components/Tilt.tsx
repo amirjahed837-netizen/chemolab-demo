@@ -3,7 +3,7 @@
 import { useRef } from "react";
 
 /**
- * Subtle pointer-following 3D tilt. Mouse/pen only (touch keeps a static card),
+ * Subtle pointer-following 3D tilt (the moving glass light comes from LiquidPointer). Mouse/pen only (touch keeps a static card),
  * disabled for users who prefer reduced motion. Pure CSS variables, no library.
  */
 export default function Tilt({
@@ -42,8 +42,6 @@ export default function Tilt({
       const py = (clientY - r.top) / r.height;
       el.style.setProperty("--ry", `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
       el.style.setProperty("--rx", `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
-      el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
       el.dataset.active = "true";
     });
   };
@@ -55,7 +53,6 @@ export default function Tilt({
       onPointerMove={onMove}
       onPointerLeave={reset}
     >
-      <span aria-hidden className="tilt-glare" />
       {children}
     </Tag>
   );

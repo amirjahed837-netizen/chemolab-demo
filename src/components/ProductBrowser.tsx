@@ -60,7 +60,7 @@ export default function ProductBrowser() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => updateUrl({ category: c.id })}
-                  className={`flex shrink-0 items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-sm ${active ? "border border-brand-500/30 bg-brand-600 font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_8px_20px_-10px_rgba(5,150,115,.7)] transition" : "glass-hover text-slate-600 hover:text-brand-700"}`}
+                  className={`flex shrink-0 items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-sm liquid ${active ? "font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_8px_20px_-10px_rgba(5,150,115,.7)] [--fill:#059673] [--rim:0.6] hover:[--fill:rgba(16,185,140,0.85)] active:[--fill:rgba(16,185,140,0.85)]" : "text-slate-600 hover:text-brand-700"}`}
                 >
                   <span>{c.name}</span>
                   <span className={`text-xs ${active ? "text-brand-100" : "text-slate-400"}`}>{faNumber(count)}</span>
@@ -111,8 +111,8 @@ export default function ProductBrowser() {
         <p className="mt-4 text-sm text-slate-500" aria-live="polite">{faNumber(list.length)} محصول یافت شد</p>
         {list.length > 0 ? (
           <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
-            {list.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+            {list.map((p, i) => (
+              <ProductCard key={p.slug} product={p} priority={i < 3} />
             ))}
           </div>
         ) : (

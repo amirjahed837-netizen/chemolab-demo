@@ -30,6 +30,7 @@ export default function Footer() {
             <li><Link className="rounded-sm transition hover:text-brand-700" href="/products">همه محصولات</Link></li>
             <li><Link className="rounded-sm transition hover:text-brand-700" href="/cart">سبد خرید</Link></li>
             <li><Link className="rounded-sm transition hover:text-brand-700" href="/admin">پنل مدیریت (دمو)</Link></li>
+            <li><Link className="rounded-sm transition hover:text-brand-700" href="/credits">منابع و مجوز تصاویر</Link></li>
           </ul>
         </nav>
       </div>
